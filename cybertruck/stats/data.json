@@ -14,13 +14,13 @@
  },
  "csv_cutoff": "2026-10-30",
  "current": {
-  "as_of": "2026-11-16T04:42:31.128512+00:00",
-  "battery_percent": 54,
-  "charging_state": "Disconnected",
-  "outside_temp_f": 40,
-  "plugged_in": false,
-  "range_miles": 166,
-  "software": "2026.38.5.12"
+  "as_of": "2026-11-23T04:42:50.402888+00:00",
+  "battery_percent": 46,
+  "charging_state": "Stopped",
+  "outside_temp_f": 57,
+  "plugged_in": true,
+  "range_miles": 156,
+  "software": "2026.38.5.13"
  },
  "days": {
   "2025-06-03": {
@@ -6504,6 +6504,54 @@
    "temp_max_c": 9.5,
    "temp_min_c": 6.5,
    "temp_n": 5
+  },
+  "2026-11-18": {
+   "drives": 4,
+   "kwh": 18.13,
+   "longest": 18.67,
+   "measured_miles": 37.12,
+   "miles": 49.73,
+   "minutes": 92,
+   "temp_c_sum": 39.5,
+   "temp_max_c": 15,
+   "temp_min_c": 5.5,
+   "temp_n": 4
+  },
+  "2026-11-19": {
+   "drives": 2,
+   "kwh": 8.47,
+   "longest": 10.85,
+   "measured_miles": 21.59,
+   "miles": 21.59,
+   "minutes": 39,
+   "temp_c_sum": 22.0,
+   "temp_max_c": 11.5,
+   "temp_min_c": 10.5,
+   "temp_n": 2
+  },
+  "2026-11-20": {
+   "drives": 7,
+   "kwh": 25.13,
+   "longest": 10.98,
+   "measured_miles": 70.03,
+   "miles": 70.03,
+   "minutes": 128,
+   "temp_c_sum": 104.5,
+   "temp_max_c": 19,
+   "temp_min_c": 7.5,
+   "temp_n": 7
+  },
+  "2026-11-21": {
+   "drives": 9,
+   "kwh": 103.68,
+   "longest": 72.73,
+   "measured_miles": 248.97,
+   "miles": 249.69,
+   "minutes": 232,
+   "temp_c_sum": 138.0,
+   "temp_max_c": 21.5,
+   "temp_min_c": 9.5,
+   "temp_n": 9
   }
  },
  "drive_ids": [
@@ -6544,7 +6592,29 @@
   "7G2CEHED7RA038598:1794311875",
   "7G2CEHED7RA038598:1794261353",
   "7G2CEHED7RA038598:1794230497-2",
-  "7G2CEHED7RA038598:1794230497"
+  "7G2CEHED7RA038598:1794230497",
+  "7G2CEHED7RA038598:1795293728",
+  "7G2CEHED7RA038598:1795290417",
+  "7G2CEHED7RA038598:1795285689",
+  "7G2CEHED7RA038598:1795282796",
+  "7G2CEHED7RA038598:1795272938",
+  "7G2CEHED7RA038598:1795271637",
+  "7G2CEHED7RA038598:1795271127",
+  "7G2CEHED7RA038598:1795269540",
+  "7G2CEHED7RA038598:1795266993",
+  "7G2CEHED7RA038598:1795209638-3",
+  "7G2CEHED7RA038598:1795209638-2",
+  "7G2CEHED7RA038598:1795209638",
+  "7G2CEHED7RA038598:1795197826",
+  "7G2CEHED7RA038598:1795193498",
+  "7G2CEHED7RA038598:1795181140-2",
+  "7G2CEHED7RA038598:1795181140",
+  "7G2CEHED7RA038598:1795095344",
+  "7G2CEHED7RA038598:1795093918",
+  "7G2CEHED7RA038598:1795040561",
+  "7G2CEHED7RA038598:1795038569",
+  "7G2CEHED7RA038598:1795009982",
+  "7G2CEHED7RA038598:1795007565"
  ],
  "history": {
   "days": {
@@ -12809,6 +12879,25 @@
    },
    "2026-11-15": {
     "2026-11-15T10:50": 12.5
+   },
+   "2026-11-16": {
+    "2026-11-16T14:16": 2.46
+   },
+   "2026-11-17": {
+    "2026-11-17T11:23": 2.73
+   },
+   "2026-11-18": {
+    "2026-11-18T11:36": 2.73
+   },
+   "2026-11-19": {
+    "2026-11-19T11:36": 2.73
+   },
+   "2026-11-20": {
+    "2026-11-20T11:39": 2.73
+   },
+   "2026-11-21": {
+    "2026-11-21T11:59": 1.37,
+    "2026-11-21T23:54": 60.5
    }
   }
  },
@@ -12819,6 +12908,24 @@
     "date": "2026-11-03",
     "kwh": 35.05,
     "site": "Grand Rapids, MI - Lake Michigan Drive Northwest"
+   },
+   "808365946": {
+    "currency": "USD",
+    "date": "2026-11-17",
+    "kwh": 14.89,
+    "site": "Caledonia, MI"
+   },
+   "809009949": {
+    "currency": "USD",
+    "date": "2026-11-18",
+    "kwh": 22.32,
+    "site": "Grand Rapids, MI"
+   },
+   "811084571": {
+    "currency": "USD",
+    "date": "2026-11-21",
+    "kwh": 36.12,
+    "site": "Lansing, MI - South Pennsylvania Avenue"
    },
    "h-2025-06-06T16:29": {
     "currency": "USD",
@@ -14425,6 +14532,6 @@
   }
  },
  "tracking_since": "2025-06-03",
- "updated": "2026-11-16T04:44:10+00:00",
+ "updated": "2026-11-23T04:44:22+00:00",
  "vehicle": "TARS2"
 }
