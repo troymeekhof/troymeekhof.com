@@ -14,13 +14,13 @@
  },
  "csv_cutoff": "2026-10-30",
  "current": {
-  "as_of": "2026-12-07T04:42:01.573988+00:00",
-  "battery_percent": 37,
-  "charging_state": "Stopped",
-  "outside_temp_f": 49,
+  "as_of": "2026-12-14T04:41:40.170392+00:00",
+  "battery_percent": 35,
+  "charging_state": "Charging",
+  "outside_temp_f": 43,
   "plugged_in": true,
-  "range_miles": 133,
-  "software": "2026.38.5.13"
+  "range_miles": 216,
+  "software": "2026.44.3.2"
  },
  "days": {
   "2025-06-03": {
@@ -6636,6 +6636,18 @@
    "temp_max_c": 11.5,
    "temp_min_c": 7.5,
    "temp_n": 6
+  },
+  "2026-12-13": {
+   "drives": 19,
+   "kwh": 199.54,
+   "longest": 85.25,
+   "measured_miles": 314.04,
+   "miles": 453.31,
+   "minutes": 417,
+   "temp_c_sum": -40.5,
+   "temp_max_c": 3,
+   "temp_min_c": -6.5,
+   "temp_n": 19
   }
  },
  "drive_ids": [
@@ -6727,7 +6739,26 @@
   "7G2CEHED7RA038598:1796521505",
   "7G2CEHED7RA038598:1796509366",
   "7G2CEHED7RA038598:1796075922",
-  "7G2CEHED7RA038598:1796044920"
+  "7G2CEHED7RA038598:1796044920",
+  "7G2CEHED7RA038598:1797222159",
+  "7G2CEHED7RA038598:1797219059",
+  "7G2CEHED7RA038598:1797218255",
+  "7G2CEHED7RA038598:1797217067",
+  "7G2CEHED7RA038598:1797216171",
+  "7G2CEHED7RA038598:1797213335",
+  "7G2CEHED7RA038598:1797212239",
+  "7G2CEHED7RA038598:1797211308",
+  "7G2CEHED7RA038598:1797209886",
+  "7G2CEHED7RA038598:1797208599",
+  "7G2CEHED7RA038598:1797204384",
+  "7G2CEHED7RA038598:1797200685",
+  "7G2CEHED7RA038598:1797194545",
+  "7G2CEHED7RA038598:1797191487",
+  "7G2CEHED7RA038598:1797186684",
+  "7G2CEHED7RA038598:1797186298",
+  "7G2CEHED7RA038598:1797185737",
+  "7G2CEHED7RA038598:1797184365",
+  "7G2CEHED7RA038598:1797180614"
  ],
  "history": {
   "days": {
@@ -13032,6 +13063,29 @@
    },
    "2026-12-06": {
     "2026-12-06T09:15": 23
+   },
+   "2026-12-07": {
+    "2026-12-07T22:36": 4.1
+   },
+   "2026-12-08": {
+    "2026-12-08T11:10": 22.62,
+    "2026-12-08T12:14": 1.41
+   },
+   "2026-12-09": {
+    "2026-12-09T11:10": 51.5
+   },
+   "2026-12-10": {
+    "2026-12-10T08:05": 19.64,
+    "2026-12-11T02:13": 13.67
+   },
+   "2026-12-12": {
+    "2026-12-12T05:03": 21.38,
+    "2026-12-12T07:09": 1.37,
+    "2026-12-12T08:41": 1.57,
+    "2026-12-12T09:14": 1.99
+   },
+   "2026-12-13": {
+    "2026-12-13T15:06": 2
    }
   }
  },
@@ -13084,6 +13138,132 @@
     "date": "2026-12-02",
     "kwh": 38.73,
     "site": "Caledonia, MI"
+   },
+   "823584824": {
+    "currency": "USD",
+    "date": "2026-12-08",
+    "kwh": 42.76,
+    "site": "Caledonia, MI"
+   },
+   "823743959": {
+    "currency": "USD",
+    "date": "2026-12-08",
+    "kwh": 23.38,
+    "site": "Hudsonville, MI"
+   },
+   "825164944": {
+    "currency": "USD",
+    "date": "2026-12-10",
+    "kwh": 49.01,
+    "site": "Holland, MI"
+   },
+   "826402318": {
+    "currency": "USD",
+    "date": "2026-12-12",
+    "kwh": 72.7,
+    "site": "Munster, IN"
+   },
+   "826463156": {
+    "currency": "USD",
+    "date": "2026-12-12",
+    "kwh": 85.84,
+    "site": "Peru, IL"
+   },
+   "826541111": {
+    "currency": "USD",
+    "date": "2026-12-12",
+    "kwh": 80.07,
+    "site": "Walcott, IA"
+   },
+   "826608844": {
+    "currency": "USD",
+    "date": "2026-12-12",
+    "kwh": 32.23,
+    "site": "Grinnell, IA"
+   },
+   "826670444": {
+    "currency": "USD",
+    "date": "2026-12-12",
+    "kwh": 81.78,
+    "site": "West Des Moines, IA"
+   },
+   "826738380": {
+    "currency": "USD",
+    "date": "2026-12-12",
+    "kwh": 33.83,
+    "site": "Shelby, IA"
+   },
+   "826745710": {
+    "currency": "USD",
+    "date": "2026-12-12",
+    "kwh": 19.65,
+    "site": "Shelby, IA"
+   },
+   "826902289": {
+    "currency": "USD",
+    "date": "2026-12-12",
+    "kwh": 75.76,
+    "site": "Lincoln, NE - Southwest 48th Street"
+   },
+   "826921308": {
+    "currency": "USD",
+    "date": "2026-12-12",
+    "kwh": 38.69,
+    "site": "Lincoln, NE - Southwest 48th Street"
+   },
+   "826997286": {
+    "currency": "USD",
+    "date": "2026-12-12",
+    "kwh": 68.0,
+    "site": "Kearney, NE"
+   },
+   "827044378": {
+    "currency": "USD",
+    "date": "2026-12-12",
+    "kwh": 46.53,
+    "site": "North Platte, NE"
+   },
+   "827084529": {
+    "currency": "USD",
+    "date": "2026-12-13",
+    "kwh": 91.33,
+    "site": "Ogallala, NE"
+   },
+   "827316346": {
+    "currency": "USD",
+    "date": "2026-12-13",
+    "kwh": 29.27,
+    "site": "Ogallala, NE"
+   },
+   "827409407": {
+    "currency": "USD",
+    "date": "2026-12-13",
+    "kwh": 75.33,
+    "site": "Brush, CO"
+   },
+   "827511950": {
+    "currency": "USD",
+    "date": "2026-12-13",
+    "kwh": 94.4,
+    "site": "Lakewood, CO - West Alaska Drive"
+   },
+   "827627338": {
+    "currency": "USD",
+    "date": "2026-12-13",
+    "kwh": 43.25,
+    "site": "Gypsum, CO"
+   },
+   "827716879": {
+    "currency": "USD",
+    "date": "2026-12-13",
+    "kwh": 74.4,
+    "site": "Grand Junction, CO - Patterson Road"
+   },
+   "827788944": {
+    "currency": "USD",
+    "date": "2026-12-13",
+    "kwh": 96.25,
+    "site": "Green River, UT - Main Street"
    },
    "h-2025-06-06T16:29": {
     "currency": "USD",
@@ -14690,6 +14870,6 @@
   }
  },
  "tracking_since": "2025-06-03",
- "updated": "2026-12-07T04:43:29+00:00",
+ "updated": "2026-12-14T04:43:59+00:00",
  "vehicle": "TARS2"
 }
