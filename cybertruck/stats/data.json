@@ -7,6 +7,7 @@
    "temp_f": -17
   },
   "fsd_version": "v14.3.13",
+  "gap_fill_note": "2026-12-07..16 (excl. 12-13) miles filled from Autonimator rolling mileage totals; the 25-drive feed missed them during the cross-country trip. Miles/drives/minutes only; no kWh or temps.",
   "odometer_baseline_date": "2026-11-01",
   "odometer_baseline_miles": 41465.2,
   "odometer_note": "odometer 41465.2 from the complete export through 2026-10-31; tracked drives after that are added",
@@ -14,8 +15,8 @@
  },
  "csv_cutoff": "2026-10-30",
  "current": {
-  "as_of": "2026-12-21T04:41:39.865536+00:00",
-  "battery_percent": 36,
+  "as_of": "2026-12-21T14:48:07.955248+00:00",
+  "battery_percent": 79,
   "charging_state": "Charging",
   "outside_temp_f": 54,
   "plugged_in": true,
@@ -6637,6 +6638,61 @@
    "temp_min_c": 7.5,
    "temp_n": 6
   },
+  "2026-12-07": {
+   "drives": 1,
+   "estimated": true,
+   "kwh": 0,
+   "longest": 0,
+   "measured_miles": 0,
+   "miles": 63.88,
+   "minutes": 60,
+   "temp_c_sum": 0,
+   "temp_n": 0
+  },
+  "2026-12-08": {
+   "drives": 3,
+   "estimated": true,
+   "kwh": 0,
+   "longest": 0,
+   "measured_miles": 0,
+   "miles": 121.04,
+   "minutes": 114,
+   "temp_c_sum": 0,
+   "temp_n": 0
+  },
+  "2026-12-09": {
+   "drives": 1,
+   "estimated": true,
+   "kwh": 0,
+   "longest": 0,
+   "measured_miles": 0,
+   "miles": 24.16,
+   "minutes": 23,
+   "temp_c_sum": 0,
+   "temp_n": 0
+  },
+  "2026-12-10": {
+   "drives": 2,
+   "estimated": true,
+   "kwh": 0,
+   "longest": 0,
+   "measured_miles": 0,
+   "miles": 101.69,
+   "minutes": 95,
+   "temp_c_sum": 0,
+   "temp_n": 0
+  },
+  "2026-12-12": {
+   "drives": 21,
+   "estimated": true,
+   "kwh": 0,
+   "longest": 0,
+   "measured_miles": 0,
+   "miles": 938.73,
+   "minutes": 881,
+   "temp_c_sum": 0,
+   "temp_n": 0
+  },
   "2026-12-13": {
    "drives": 19,
    "kwh": 199.54,
@@ -6649,17 +6705,50 @@
    "temp_min_c": -6.5,
    "temp_n": 19
   },
+  "2026-12-14": {
+   "drives": 17,
+   "estimated": true,
+   "kwh": 0,
+   "longest": 0,
+   "measured_miles": 0,
+   "miles": 754.47,
+   "minutes": 708,
+   "temp_c_sum": 0,
+   "temp_n": 0
+  },
+  "2026-12-15": {
+   "drives": 1,
+   "estimated": true,
+   "kwh": 0,
+   "longest": 0,
+   "measured_miles": 0,
+   "miles": 67.23,
+   "minutes": 63,
+   "temp_c_sum": 0,
+   "temp_n": 0
+  },
+  "2026-12-16": {
+   "drives": 8,
+   "estimated": true,
+   "kwh": 0,
+   "longest": 0,
+   "measured_miles": 0,
+   "miles": 346.25,
+   "minutes": 325,
+   "temp_c_sum": 0,
+   "temp_n": 0
+  },
   "2026-12-17": {
-   "drives": 3,
-   "kwh": 26.45,
+   "drives": 5,
+   "kwh": 28.79,
    "longest": 30.41,
-   "measured_miles": 62.19,
-   "miles": 62.19,
-   "minutes": 113,
-   "temp_c_sum": 54.5,
+   "measured_miles": 68.6,
+   "miles": 69.43,
+   "minutes": 135,
+   "temp_c_sum": 89.5,
    "temp_max_c": 23.5,
    "temp_min_c": 13.5,
-   "temp_n": 3
+   "temp_n": 5
   },
   "2026-12-18": {
    "drives": 5,
@@ -6686,16 +6775,16 @@
    "temp_n": 8
   },
   "2026-12-20": {
-   "drives": 9,
-   "kwh": 295.33,
+   "drives": 5,
+   "kwh": 314.47,
    "longest": 155.73,
-   "measured_miles": 520.45,
-   "miles": 520.86,
-   "minutes": 454,
-   "temp_c_sum": 73.5,
+   "measured_miles": 553.02,
+   "miles": 553.43,
+   "minutes": 482,
+   "temp_c_sum": 31.5,
    "temp_max_c": 15.5,
    "temp_min_c": -2.5,
-   "temp_n": 9
+   "temp_n": 5
   }
  },
  "drive_ids": [
@@ -6831,7 +6920,11 @@
   "7G2CEHED7RA038598:1797622900",
   "7G2CEHED7RA038598:1797569054",
   "7G2CEHED7RA038598:1797561414",
-  "7G2CEHED7RA038598:1797542749"
+  "7G2CEHED7RA038598:1797542749",
+  "7G2CEHED7RA038598:1797540084",
+  "7G2CEHED7RA038598:1797528774",
+  "7G2CEHED7RA038598:1797527544",
+  "7G2CEHED7RA038598:1797478605"
  ],
  "history": {
   "days": {
@@ -15084,6 +15177,6 @@
   }
  },
  "tracking_since": "2025-06-03",
- "updated": "2026-12-21T04:43:59+00:00",
+ "updated": "2026-12-21T14:51:35+00:00",
  "vehicle": "TARS2"
 }
