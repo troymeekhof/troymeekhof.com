@@ -68,7 +68,9 @@ def ingest(args):
     if args.status:
         s = load_json(args.status)
         s = s.get("status", s)
-        d["current"] = {
+        prev = d.get("current") or {}
+        d["current"] = {k: prev[k] for k in ("odometer_miles", "odometer_as_of") if k in prev}
+        d["current"].update({
             "battery_percent": s.get("battery_percent"),
             "range_miles": round(s.get("range_miles") or 0),
             "software": s.get("software_version"),
@@ -76,7 +78,14 @@ def ingest(args):
             "plugged_in": s.get("plugged_in"),
             "charging_state": s.get("charging_state"),
             "as_of": s.get("last_updated"),
-        }
+        })
+
+    if getattr(args, "health", None):
+        hh = load_json(args.health)
+        odo = hh.get("odometer_miles")
+        if odo:
+            d.setdefault("current", {})["odometer_miles"] = round(odo, 1)
+            d["current"]["odometer_as_of"] = hh.get("measured_at")
 
     # drives -> per-day totals (dedup by id). Skip the day still in progress
     # unless --include-today is set (the nightly run sets it).
@@ -345,6 +354,8 @@ def svg_line(series, title, unit="", height=220, narrow=False):
     if n < 2:
         return ""
     W, H, pad_l, pad_b, pad_t = (360, 240, 20, 30, 24) if narrow else (720, height, 28, 34, 26)
+    est = [len(x) > 3 and x[3] for x in series]
+    series = [x[:3] for x in series]
     vals = [v for _, v, _ in series if v is not None]
     if not vals:
         return ""
@@ -376,9 +387,24 @@ def svg_line(series, title, unit="", height=220, narrow=False):
             h = (x1 - x0) / 3
             path.append(f"C{x0 + h:.1f},{y0 + m[j] * h:.1f} {x1 - h:.1f},{y1 - m[j + 1] * h:.1f} {x1:.1f},{y1:.1f}")
     out.append(f'<path d="{" ".join(path)}" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
+    # Runs of 2+ days with no value get a quiet label so the gap reads as "no data", not broken.
+    i = 0
+    while i < n:
+        if series[i][1] is None:
+            j = i
+            while j < n and series[j][1] is None:
+                j += 1
+            if j - i >= 2:
+                out.append(f'<text x="{(X(i) + X(j - 1)) / 2:.1f}" y="{(pad_t + H - pad_b) / 2:.1f}" text-anchor="middle" class="ax">no energy data</text>')
+            i = j
+        else:
+            i += 1
     for i, (lab, v, tip) in enumerate(series):
-        if v is not None:
+        if v is not None and est[i]:
+            out.append(f'<circle cx="{X(i):.1f}" cy="{Y(v):.1f}" r="4" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"><title>{esc(tip)}</title></circle>')
+        elif v is not None:
             out.append(f'<circle cx="{X(i):.1f}" cy="{Y(v):.1f}" r="5" fill="var(--primary)" stroke="var(--surface)" stroke-width="2"><title>{esc(tip)}</title></circle>')
+        if v is not None:
             if v == vmax or v == vmin:
                 out.append(f'<text x="{X(i):.1f}" y="{Y(v) - 12 if v == vmax else Y(v) + 20:.1f}" text-anchor="middle" class="val">{fmt_n(v)}{unit}</text>')
         step = max(1, -(-n // (4 if narrow else 7)))
@@ -449,6 +475,9 @@ def render(args):
     if cfg.get("odometer_baseline_miles") and cfg.get("odometer_baseline_date") and tracked:
         since = summarize(days, date.fromisoformat(cfg["odometer_baseline_date"]), today)
         odo = cfg["odometer_baseline_miles"] + since["miles"]
+    live_odo = (d.get("current") or {}).get("odometer_miles")
+    if live_odo and (odo is None or live_odo > odo):
+        odo = live_odo  # the truck's own odometer (Autonimator battery health); catches drives the 25-drive feed missed
     sc_before = 0
 
     hist = d.get("history") or {"days": {}, "supercharging": {}}
@@ -501,6 +530,9 @@ def render(args):
     for dd in last14:
         r = days.get(dd.isoformat())
         v = round(r["kwh"] * 1000 / r["measured_miles"]) if r and r["measured_miles"] else None
+        if v is None and r and r.get("wh_est"):
+            daily_eff.append((dd.strftime("%a %-d"), r["wh_est"], f'{mdy(dd)}: about {fmt_n(r["wh_est"])} Wh/mi (estimated from Supercharger energy; not counted in averages)', True))
+            continue
         daily_eff.append((dd.strftime("%a %-d"), v, f'{mdy(dd)}: {fmt_n(v)} Wh/mi over {fmt_n(r["measured_miles"] if r else 0, 1)} measured miles'))
     months = sorted(by_month)
     if months:
@@ -571,6 +603,8 @@ def render(args):
     h.append(f'<figure class="card"><figcaption><p class="tag">Daily miles</p><h3>Last two weeks</h3></figcaption>{both(svg_bars, daily_miles, "Miles driven per day, last two weeks", " mi")}</figure>')
     h.append(f'<figure class="card"><figcaption><p class="tag">Efficiency</p><h3>Wh per mile, by day</h3></figcaption>{both(svg_line, daily_eff, "Watt-hours per mile by day, last two weeks")}</figure>')
     h.append('</div>')
+    if any(len(x) > 3 for x in daily_eff):
+        h.append('<p class="mnote">Hollow points are estimates from Supercharger energy on days the drive feed missed; they are left out of every average.</p>')
     if last_week["drives"]:
         h.append(f'<p class="mnote">Last week ({md(ws - timedelta(days=7))}–{md(ws - timedelta(days=1))}): {fmt_n(last_week["miles"])} miles, {fmt_n(last_week["wh_per_mile"])} Wh/mi, {last_week["drives"]} drives.</p>')
     h.append('</section>')
@@ -669,7 +703,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     i = sub.add_parser("ingest")
-    i.add_argument("--status"); i.add_argument("--drives"); i.add_argument("--charges"); i.add_argument("--invoices")
+    i.add_argument("--status"); i.add_argument("--health", help="get_battery_health result (odometer)"); i.add_argument("--drives"); i.add_argument("--charges"); i.add_argument("--invoices")
     i.add_argument("--include-today", action="store_true", help="count today's drives (use on the nightly run)")
     i.set_defaults(fn=ingest)
     hh = sub.add_parser("import-history", help="fold an earlier drive/charge CSV export into lifetime totals")
