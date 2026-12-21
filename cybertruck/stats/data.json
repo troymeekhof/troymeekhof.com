@@ -14,12 +14,12 @@
  },
  "csv_cutoff": "2026-10-30",
  "current": {
-  "as_of": "2026-12-14T04:41:40.170392+00:00",
-  "battery_percent": 35,
+  "as_of": "2026-12-21T04:41:39.865536+00:00",
+  "battery_percent": 36,
   "charging_state": "Charging",
-  "outside_temp_f": 43,
+  "outside_temp_f": 54,
   "plugged_in": true,
-  "range_miles": 216,
+  "range_miles": 163,
   "software": "2026.44.3.2"
  },
  "days": {
@@ -6648,6 +6648,54 @@
    "temp_max_c": 3,
    "temp_min_c": -6.5,
    "temp_n": 19
+  },
+  "2026-12-17": {
+   "drives": 3,
+   "kwh": 26.45,
+   "longest": 30.41,
+   "measured_miles": 62.19,
+   "miles": 62.19,
+   "minutes": 113,
+   "temp_c_sum": 54.5,
+   "temp_max_c": 23.5,
+   "temp_min_c": 13.5,
+   "temp_n": 3
+  },
+  "2026-12-18": {
+   "drives": 5,
+   "kwh": 60.43,
+   "longest": 76.98,
+   "measured_miles": 153.94,
+   "miles": 154.76,
+   "minutes": 278,
+   "temp_c_sum": 97.5,
+   "temp_max_c": 25.5,
+   "temp_min_c": 15.5,
+   "temp_n": 5
+  },
+  "2026-12-19": {
+   "drives": 8,
+   "kwh": 511.86,
+   "longest": 154.52,
+   "measured_miles": 812.82,
+   "miles": 812.82,
+   "minutes": 683,
+   "temp_c_sum": 58.0,
+   "temp_max_c": 15.5,
+   "temp_min_c": -2.5,
+   "temp_n": 8
+  },
+  "2026-12-20": {
+   "drives": 9,
+   "kwh": 295.33,
+   "longest": 155.73,
+   "measured_miles": 520.45,
+   "miles": 520.86,
+   "minutes": 454,
+   "temp_c_sum": 73.5,
+   "temp_max_c": 15.5,
+   "temp_min_c": -2.5,
+   "temp_n": 9
   }
  },
  "drive_ids": [
@@ -6758,7 +6806,32 @@
   "7G2CEHED7RA038598:1797186298",
   "7G2CEHED7RA038598:1797185737",
   "7G2CEHED7RA038598:1797184365",
-  "7G2CEHED7RA038598:1797180614"
+  "7G2CEHED7RA038598:1797180614",
+  "7G2CEHED7RA038598:1797816514",
+  "7G2CEHED7RA038598:1797811090",
+  "7G2CEHED7RA038598:1797809326",
+  "7G2CEHED7RA038598:1797805073",
+  "7G2CEHED7RA038598:1797802020",
+  "7G2CEHED7RA038598:1797798958",
+  "7G2CEHED7RA038598:1797789389",
+  "7G2CEHED7RA038598:1797780639",
+  "7G2CEHED7RA038598:1797747485",
+  "7G2CEHED7RA038598:1797741473",
+  "7G2CEHED7RA038598:1797735476",
+  "7G2CEHED7RA038598:1797727600",
+  "7G2CEHED7RA038598:1797720143",
+  "7G2CEHED7RA038598:1797713518",
+  "7G2CEHED7RA038598:1797708051",
+  "7G2CEHED7RA038598:1797702299",
+  "7G2CEHED7RA038598:1797692632",
+  "7G2CEHED7RA038598:1797654660",
+  "7G2CEHED7RA038598:1797652426",
+  "7G2CEHED7RA038598:1797641897",
+  "7G2CEHED7RA038598:1797631139",
+  "7G2CEHED7RA038598:1797622900",
+  "7G2CEHED7RA038598:1797569054",
+  "7G2CEHED7RA038598:1797561414",
+  "7G2CEHED7RA038598:1797542749"
  ],
  "history": {
   "days": {
@@ -13086,6 +13159,9 @@
    },
    "2026-12-13": {
     "2026-12-13T15:06": 2
+   },
+   "2026-12-20": {
+    "2026-12-21T02:13": 10.77
    }
   }
  },
@@ -13264,6 +13340,144 @@
     "date": "2026-12-13",
     "kwh": 96.25,
     "site": "Green River, UT - Main Street"
+   },
+   "827846465": {
+    "currency": "USD",
+    "date": "2026-12-13",
+    "kwh": 59.92,
+    "site": "Richfield, UT - West 1250 South"
+   },
+   "827880036": {
+    "currency": "USD",
+    "date": "2026-12-14",
+    "kwh": 80.26,
+    "site": "Beaver, UT - 525 West"
+   },
+   "828082436": {
+    "currency": "USD",
+    "date": "2026-12-14",
+    "kwh": 38.11,
+    "site": "Beaver, UT - 525 West"
+   },
+   "828168918": {
+    "currency": "USD",
+    "date": "2026-12-14",
+    "kwh": 40.06,
+    "site": "Moapa, NV"
+   },
+   "828217778": {
+    "currency": "USD",
+    "date": "2026-12-14",
+    "kwh": 82.47,
+    "site": "Las Vegas, NV - West Skye Canyon Park Drive"
+   },
+   "828320524": {
+    "currency": "USD",
+    "date": "2026-12-14",
+    "kwh": 86.4,
+    "site": "Beatty, NV"
+   },
+   "828507695": {
+    "currency": "USD",
+    "date": "2026-12-14",
+    "kwh": 87.84,
+    "site": "Lone Pine, CA"
+   },
+   "828970672": {
+    "currency": "USD",
+    "date": "2026-12-15",
+    "kwh": 68.83,
+    "site": "Lone Pine, CA"
+   },
+   "829547542": {
+    "currency": "USD",
+    "date": "2026-12-16",
+    "kwh": 76.54,
+    "site": "Olancha, CA"
+   },
+   "830648403": {
+    "currency": "USD",
+    "date": "2026-12-17",
+    "kwh": 61.35,
+    "site": "Tesla Diner"
+   },
+   "831540690": {
+    "currency": "USD",
+    "date": "2026-12-18",
+    "kwh": 69.4,
+    "site": "Azusa, CA"
+   },
+   "831981902": {
+    "currency": "USD",
+    "date": "2026-12-19",
+    "kwh": 69.62,
+    "site": "Baker, CA - Mojave Pointe Road"
+   },
+   "832059333": {
+    "currency": "USD",
+    "date": "2026-12-19",
+    "kwh": 44.99,
+    "site": "North Las Vegas, NV - East Lake Mead South Boulevard"
+   },
+   "832135269": {
+    "currency": "USD",
+    "date": "2026-12-19",
+    "kwh": 72.18,
+    "site": "Mesquite, NV"
+   },
+   "832226444": {
+    "currency": "USD",
+    "date": "2026-12-19",
+    "kwh": 76.43,
+    "site": "Cedar City, UT - South Main Street"
+   },
+   "832320662": {
+    "currency": "USD",
+    "date": "2026-12-19",
+    "kwh": 78.5,
+    "site": "Richfield, UT - West 1250 South"
+   },
+   "832387600": {
+    "currency": "USD",
+    "date": "2026-12-19",
+    "kwh": 10.12,
+    "site": "Green River, UT - Main Street"
+   },
+   "832404342": {
+    "currency": "USD",
+    "date": "2026-12-19",
+    "kwh": 64.35,
+    "site": "Green River, UT - Main Street"
+   },
+   "832457913": {
+    "currency": "USD",
+    "date": "2026-12-19",
+    "kwh": 52.18,
+    "site": "Grand Junction, CO - Patterson Road"
+   },
+   "832505228": {
+    "currency": "USD",
+    "date": "2026-12-20",
+    "kwh": 93.55,
+    "site": "Rifle, CO"
+   },
+   "832874914": {
+    "currency": "USD",
+    "date": "2026-12-20",
+    "kwh": 89.4,
+    "site": "Frisco, CO - Summit Boulevard"
+   },
+   "833004828": {
+    "currency": "USD",
+    "date": "2026-12-20",
+    "kwh": 68.72,
+    "site": "Limon, CO"
+   },
+   "833140476": {
+    "currency": "USD",
+    "date": "2026-12-20",
+    "kwh": 105.81,
+    "site": "Colby, KS"
    },
    "h-2025-06-06T16:29": {
     "currency": "USD",
@@ -14870,6 +15084,6 @@
   }
  },
  "tracking_since": "2025-06-03",
- "updated": "2026-12-14T04:43:59+00:00",
+ "updated": "2026-12-21T04:43:59+00:00",
  "vehicle": "TARS2"
 }
