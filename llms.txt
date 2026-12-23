@@ -61,6 +61,7 @@ The site has two sides. "Troy Meekhof" (home: https://troymeekhof.com/) covers w
 All articles: https://troymeekhof.com/articles/ (RSS: https://troymeekhof.com/rss.xml). Articles first published on thecybrtrkguy.com keep redirects from their original URLs.
 
 ### Cybertruck (https://troymeekhof.com/articles/category/cybertruck/)
+- How to Get a Starlink Mini for $24 (Holiday Deal Through Dec. 31) (2026-12-23): https://troymeekhof.com/articles/starlink-mini-holiday-deal/
 - Cybertruck Winter Tire Range Test at 70 MPH (2026-01-25): https://troymeekhof.com/articles/cybertruck-winter-tire-range-test-at-70-mph/
 - The Cybertruck Guy's Guide to Driving Cybertruck in Extreme Cold Weather (<0°F) (2026-01-24): https://troymeekhof.com/articles/guide-to-driving-cybertruck-in-extreme-cold/
 - How to Install a Starlink Mini on a Cybertruck Using 48V Power Feeds (2025-10-07): https://troymeekhof.com/articles/install-a-starlink-mini-on-a-cybertruck-48v/
