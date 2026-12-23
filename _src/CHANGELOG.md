@@ -63,3 +63,4 @@
 - 2026-12-23: Starlink Mini deal article: removed the $10 a month / how-to-cancel section; step 6 now says Roam keeps renewing after month two. Troy: "cut the how to cancel sections".
 - 2026-12-23: Starlink Mini deal article: header, share image and card thumbnails now use Troy's own photo of the Mini on the crossbar. Troy: "can you use one of my own photos for the header".
 - 2026-12-23: Starlink Mini deal article: header, share image and card thumbnails switched to the driveway photo Troy sent in the thread for the header (cropped so no houses show, location data stripped).
+- 2026-12-23: Starlink Mini deal article: mounting section now lists all three mount options with prices, plus a new "Powering it" section (bed outlet vs 48V). Troy: "is this article missing some of the mounting options? feels like it ends abruptly".
