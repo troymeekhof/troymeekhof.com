@@ -62,3 +62,4 @@
 - 2026-12-23: Starlink Mini deal article: clarified that the $150 referral reward needs a US service address (Starlink referral terms 3(c): same country as the referrer). Factual correction by Claude.
 - 2026-12-23: Starlink Mini deal article: removed the $10 a month / how-to-cancel section; step 6 now says Roam keeps renewing after month two. Troy: "cut the how to cancel sections".
 - 2026-12-23: Starlink Mini deal article: header, share image and card thumbnails now use Troy's own photo of the Mini on the crossbar. Troy: "can you use one of my own photos for the header".
+- 2026-12-23: Starlink Mini deal article: header, share image and card thumbnails switched to the driveway photo Troy sent in the thread for the header (cropped so no houses show, location data stripped).
