@@ -66,3 +66,4 @@
 - 2026-12-23: Starlink Mini deal article: mounting section now lists all three mount options with prices, plus a new "Powering it" section (bed outlet vs 48V). Troy: "is this article missing some of the mounting options? feels like it ends abruptly".
 - 2026-12-27: Starlink Mini deal: referral reward $150 to $100, so net $24 to $74 ($129 without a Tesla), in the article and everywhere the site repeats it. Offer screenshot cropped because it showed the old $150. Troy: "Starlink lowered the friend referral bonus to $100 instead of $150 through the end of the year. Needs to change on my site asap".
 - 2026-12-27: Starlink Mini deal article: text matched to Troy's updated X article (12/27 update note, incognito tip, "Once you take delivery" section, title). Kept $129 without the free month because the X post's $79 predates the $100 reward.
+- 2026-12-27: Starlink Mini deal article: removed the video placeholder. Troy: "please remove the video placeholder".
