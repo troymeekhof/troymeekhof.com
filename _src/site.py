@@ -4,7 +4,7 @@
 The files in this repo ARE the website and the single source of truth.
 Nothing regenerates them. Every change is a small edit to the live file.
 
-  python3 _src/site.py check                  whole-site sanity: links, JSON-LD, sitemap, banned text
+  python3 _src/site.py check                  whole-site sanity: links, JSON-LD, sitemap, canonicals, duplicate addresses, banned text
   python3 _src/site.py guard [--base SHA]     regression guard for commits since BASE (default HEAD~1):
                                               blocks deleted pages, pages reverted to an older version,
                                               and big content drops, unless the commit message says so
@@ -68,6 +68,46 @@ def git(*args, check=True):
     return r.stdout
 
 
+def canonical_problems(htmls):
+    """One address per page, so Search Console has no "alternate page with canonical" duplicates to report.
+    Use /page/#key=value (never /page/?key=value) to pass something to a page."""
+    out, info = [], {}
+    for f in htmls:
+        t = (ROOT / f).read_text(encoding="utf-8", errors="replace")
+        url = SITE + "/" + (f[:-len("index.html")] if f.endswith("index.html") else f)
+        canon = [m.group(1) for m in (re.search(r'href="([^"]*)"', tag) for tag in
+                 re.findall(r'<link\b[^>]*rel="canonical"[^>]*>', t)) if m]
+        info[url] = (f, t, canon, bool(re.search(r'<meta name="robots" content="[^"]*noindex', t)))
+    sm = ROOT / "sitemap.xml"
+    listed = re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8")) if sm.exists() else []
+    for url, (f, t, canon, noindex) in info.items():
+        if not noindex:
+            if canon != [url]:
+                out.append("%s: canonical must be exactly one tag pointing to %s (found %s)" % (f, url, canon or "none"))
+            if listed.count(url) != 1:
+                out.append("sitemap.xml: %s should be listed once (found %d)" % (url, listed.count(url)))
+        elif canon and canon != [url] and (len(canon) > 1 or canon[0] not in info or info[canon[0]][3]):
+            out.append("%s: retired page's canonical must point to one live, indexable page (found %s)" % (f, canon))
+        for ref in re.findall(r'<(?:a|area|form)\b[^>]*?\s(?:href|action)="([^"]+)"', t):
+            m = re.match(r"(https?:)?//(www\.)?troymeekhof\.com(?=[/?#]|$)", ref)
+            if m and m.group(0) != SITE:
+                out.append("%s: link must start with %s: %s" % (f, SITE, ref))
+            path = ref[m.end():] if m else ref
+            if not m and (re.match(r"[a-z][a-z0-9+.-]*:|//|#", ref, re.I)):
+                continue
+            page = path.split("#")[0]
+            if "?" in page:
+                out.append("%s: link creates a duplicate address, use # instead of ?: %s" % (f, ref))
+                continue
+            if page.endswith("index.html") or (page and not page.endswith("/") and "." not in page.rsplit("/", 1)[-1]):
+                out.append("%s: link must use the /folder/ address: %s" % (f, ref))
+                continue
+            target = info.get(SITE + page) if page.startswith("/") else None
+            if target and 'http-equiv="refresh"' in target[1]:
+                out.append("%s: links to a retired page, link to its new home: %s" % (f, ref))
+    return out
+
+
 # ---------------------------------------------------------------- check
 def cmd_check():
     problems = []
@@ -100,6 +140,7 @@ def cmd_check():
                 problems.append("%s: banned text (%s): %r" % (f, what, m.group(0)))
         if f != "404.html" and "<title>" not in t:
             problems.append("%s: no <title>" % f)
+    problems += canonical_problems(htmls)
     sm = ROOT / "sitemap.xml"
     if sm.exists():
         for loc in re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8")):

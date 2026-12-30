@@ -21,6 +21,7 @@ Put the matching token in the commit message: `[allow-delete]`, `[allow-shrink]`
 
 ## Other rules
 - A retired page becomes a redirect stub (noindex, canonical plus meta refresh to its new home). It never becomes a 404.
+- **One address per page.** Internal links use the exact `/folder/` address: no `?key=value`, `index.html`, `www`, or missing slash. To pass something to a page, use `#` (`/contact/#topic=wedding`). Every indexable page has a canonical to itself and one sitemap entry. `check` blocks anything else, because duplicates trigger Search Console warnings.
 - Don't touch `assets/img/truck/delivery-day-16x9-1000.webp` (the live version is intentional).
 - Facts about Troy come from the live pages and `llms.txt`. Don't invent numbers, clients, or quotes.
 - Files and folders starting with `_` or `.`, plus `CLAUDE.md`, are not published (see `_src/site.py stage`).

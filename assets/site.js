@@ -25,7 +25,8 @@
   // Contact form: record the lead, then let the normal POST go through.
   var form=d.getElementById('contact-form'),sel=d.getElementById('f-topic');
   if(form&&sel){
-    var want=(location.search.match(/[?&]topic=([\w-]+)/)||[])[1];
+    // Topic comes after # (not ?) so Google sees one contact page. Old ?topic= links still work.
+    var want=((location.hash+'&'+location.search).match(/[#?&]topic=([\w-]+)/)||[])[1];
     if(want)$$('option[data-key]',sel).forEach(function(o){if(o.getAttribute('data-key')===want)sel.value=o.value;});
     form.addEventListener('submit',function(){push({event:'generate_lead',form:'contact',topic:sel.value});});
   }
